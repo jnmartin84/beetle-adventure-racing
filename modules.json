@@ -1,0 +1,1332 @@
+[
+ {
+  "index": 0,
+  "tag": "aimd",
+  "obj": "ai.o",
+  "hdr": 96,
+  "entry": 3004,
+  "stamp": 286439112,
+  "bss": 3824,
+  "name": "ai"
+ },
+ {
+  "index": 1,
+  "tag": "aied",
+  "obj": "aiedit.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286350488,
+  "bss": 192,
+  "name": "aiedit"
+ },
+ {
+  "index": 2,
+  "tag": "airc",
+  "obj": "airec.o",
+  "hdr": 16,
+  "entry": 128,
+  "stamp": 286345040,
+  "bss": 800,
+  "name": "airec"
+ },
+ {
+  "index": 3,
+  "tag": "batl",
+  "obj": "battle.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286467960,
+  "bss": 9712,
+  "name": "battle"
+ },
+ {
+  "index": 4,
+  "tag": "bubl",
+  "obj": "bubble.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286345456,
+  "bss": 32,
+  "name": "bubble"
+ },
+ {
+  "index": 5,
+  "tag": "camm",
+  "obj": "cam.o",
+  "hdr": 64,
+  "entry": 0,
+  "stamp": 286398024,
+  "bss": 80,
+  "name": "cam"
+ },
+ {
+  "index": 6,
+  "tag": "cara",
+  "obj": "caranim.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286419952,
+  "bss": 352,
+  "name": "caranim"
+ },
+ {
+  "index": 7,
+  "tag": "caud",
+  "obj": "caraudio.o",
+  "hdr": 96,
+  "entry": 0,
+  "stamp": 286396696,
+  "bss": 400,
+  "name": "caraudio"
+ },
+ {
+  "index": 8,
+  "tag": "cbar",
+  "obj": "cbars.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286340856,
+  "bss": 16,
+  "name": "cbars"
+ },
+ {
+  "index": 9,
+  "tag": "dled",
+  "obj": "dledit.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286341928,
+  "bss": 16,
+  "name": "dledit"
+ },
+ {
+  "index": 10,
+  "tag": "demo",
+  "obj": "demo.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286363272,
+  "bss": 32,
+  "name": "demo"
+ },
+ {
+  "index": 11,
+  "tag": "envm",
+  "obj": "env.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286343824,
+  "bss": 64,
+  "name": "env"
+ },
+ {
+  "index": 12,
+  "tag": "esnd",
+  "obj": "envsnd.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286340480,
+  "bss": 864,
+  "name": "envsnd"
+ },
+ {
+  "index": 13,
+  "tag": "expl",
+  "obj": "expl.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341312,
+  "bss": 416,
+  "name": "expl"
+ },
+ {
+  "index": 14,
+  "tag": "filr",
+  "obj": "filerom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286342528,
+  "bss": 4128,
+  "name": "filerom"
+ },
+ {
+  "index": 15,
+  "tag": "filu",
+  "obj": "fileux.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286345664,
+  "bss": 608,
+  "name": "fileux"
+ },
+ {
+  "index": 16,
+  "tag": "frol",
+  "obj": "filmroll.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286344552,
+  "bss": 208,
+  "name": "filmroll"
+ },
+ {
+  "index": 17,
+  "tag": "flag",
+  "obj": "flag.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286355336,
+  "bss": 64,
+  "name": "flag"
+ },
+ {
+  "index": 18,
+  "tag": "game",
+  "obj": "game.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286390752,
+  "bss": 384,
+  "name": "game"
+ },
+ {
+  "index": 19,
+  "tag": "ggui",
+  "obj": "gamegui.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286388072,
+  "bss": 224,
+  "name": "gamegui"
+ },
+ {
+  "index": 20,
+  "tag": "glar",
+  "obj": "glare.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286347400,
+  "bss": 16,
+  "name": "glare"
+ },
+ {
+  "index": 21,
+  "tag": "intr",
+  "obj": "intro.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286349280,
+  "bss": 112,
+  "name": "intro"
+ },
+ {
+  "index": 22,
+  "tag": "lttr",
+  "obj": "letter.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341992,
+  "bss": 32,
+  "name": "letter"
+ },
+ {
+  "index": 23,
+  "tag": "lev1",
+  "obj": "level1.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286336800,
+  "bss": 16,
+  "name": "level1"
+ },
+ {
+  "index": 24,
+  "tag": "lght",
+  "obj": "light.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286345440,
+  "bss": 16,
+  "name": "light"
+ },
+ {
+  "index": 25,
+  "tag": "logo",
+  "obj": "logo.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286340520,
+  "bss": 16,
+  "name": "logo"
+ },
+ {
+  "index": 26,
+  "tag": "medt",
+  "obj": "med.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286438344,
+  "bss": 5344,
+  "name": "med"
+ },
+ {
+  "index": 27,
+  "tag": "menu",
+  "obj": "menuslct.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286352912,
+  "bss": 16,
+  "name": "menuslct"
+ },
+ {
+  "index": 28,
+  "tag": "misc",
+  "obj": "misc.o",
+  "hdr": 304,
+  "entry": 0,
+  "stamp": 286389272,
+  "bss": 80,
+  "name": "misc"
+ },
+ {
+  "index": 29,
+  "tag": "motn",
+  "obj": "motion.o",
+  "hdr": 96,
+  "entry": 0,
+  "stamp": 286561752,
+  "bss": 384,
+  "name": "motion"
+ },
+ {
+  "index": 30,
+  "tag": "mp01",
+  "obj": "mult1.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339512,
+  "bss": 16,
+  "name": "mult1"
+ },
+ {
+  "index": 31,
+  "tag": "mp02",
+  "obj": "mult2.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339512,
+  "bss": 16,
+  "name": "mult2"
+ },
+ {
+  "index": 32,
+  "tag": "mp03",
+  "obj": "mult3.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339512,
+  "bss": 16,
+  "name": "mult3"
+ },
+ {
+  "index": 33,
+  "tag": "mp04",
+  "obj": "mult4.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339512,
+  "bss": 16,
+  "name": "mult4"
+ },
+ {
+  "index": 34,
+  "tag": "mp05",
+  "obj": "mult5.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339152,
+  "bss": 16,
+  "name": "mult5"
+ },
+ {
+  "index": 35,
+  "tag": "mp06",
+  "obj": "mult6.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339536,
+  "bss": 16,
+  "name": "mult6"
+ },
+ {
+  "index": 36,
+  "tag": "mp07",
+  "obj": "mult7.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339152,
+  "bss": 16,
+  "name": "mult7"
+ },
+ {
+  "index": 37,
+  "tag": "mp08",
+  "obj": "mult8.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339152,
+  "bss": 16,
+  "name": "mult8"
+ },
+ {
+  "index": 38,
+  "tag": "mp09",
+  "obj": "mult9.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339152,
+  "bss": 16,
+  "name": "mult9"
+ },
+ {
+  "index": 39,
+  "tag": "paus",
+  "obj": "pause.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 287335584,
+  "bss": 64,
+  "name": "pause"
+ },
+ {
+  "index": 40,
+  "tag": "piec",
+  "obj": "piece.o",
+  "hdr": 32,
+  "entry": 3728,
+  "stamp": 286349584,
+  "bss": 1968,
+  "name": "piece"
+ },
+ {
+  "index": 41,
+  "tag": "plyr",
+  "obj": "plyr.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286420992,
+  "bss": 224,
+  "name": "plyr"
+ },
+ {
+  "index": 42,
+  "tag": "pwup",
+  "obj": "powerup.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341544,
+  "bss": 32,
+  "name": "powerup"
+ },
+ {
+  "index": 43,
+  "tag": "prof",
+  "obj": "profgame.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286343080,
+  "bss": 96,
+  "name": "profgame"
+ },
+ {
+  "index": 44,
+  "tag": "race",
+  "obj": "race.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286417416,
+  "bss": 224,
+  "name": "race"
+ },
+ {
+  "index": 45,
+  "tag": "rain",
+  "obj": "rain.o",
+  "hdr": 48,
+  "entry": 84,
+  "stamp": 286353160,
+  "bss": 48,
+  "name": "rain"
+ },
+ {
+  "index": 46,
+  "tag": "rply",
+  "obj": "replay.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286362848,
+  "bss": 112,
+  "name": "replay"
+ },
+ {
+  "index": 47,
+  "tag": "resu",
+  "obj": "results.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286439136,
+  "bss": 336,
+  "name": "results"
+ },
+ {
+  "index": 48,
+  "tag": "ripl",
+  "obj": "ripple.o",
+  "hdr": 32,
+  "entry": 1540,
+  "stamp": 286343912,
+  "bss": 3856,
+  "name": "ripple"
+ },
+ {
+  "index": 49,
+  "tag": "rumb",
+  "obj": "rumble.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339496,
+  "bss": 288,
+  "name": "rumble"
+ },
+ {
+  "index": 50,
+  "tag": "scen",
+  "obj": "scene.o",
+  "hdr": 48,
+  "entry": 3596,
+  "stamp": 286368736,
+  "bss": 272,
+  "name": "scene"
+ },
+ {
+  "index": 51,
+  "tag": "scrn",
+  "obj": "scrn.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286341952,
+  "bss": 48,
+  "name": "scrn"
+ },
+ {
+  "index": 52,
+  "tag": "slct",
+  "obj": "selection.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286879000,
+  "bss": 832,
+  "name": "selection"
+ },
+ {
+  "index": 53,
+  "tag": "shad",
+  "obj": "shadow.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286345824,
+  "bss": 16,
+  "name": "shadow"
+ },
+ {
+  "index": 54,
+  "tag": "skid",
+  "obj": "skid.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286345656,
+  "bss": 9104,
+  "name": "skid"
+ },
+ {
+  "index": 55,
+  "tag": "smak",
+  "obj": "smack.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286355368,
+  "bss": 496,
+  "name": "smack"
+ },
+ {
+  "index": 56,
+  "tag": "sndm",
+  "obj": "snd.o",
+  "hdr": 256,
+  "entry": 0,
+  "stamp": 286404872,
+  "bss": 2000,
+  "name": "snd"
+ },
+ {
+  "index": 57,
+  "tag": "spar",
+  "obj": "sparks.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286341504,
+  "bss": 16,
+  "name": "sparks"
+ },
+ {
+  "index": 58,
+  "tag": "spla",
+  "obj": "splash.o",
+  "hdr": 16,
+  "entry": 1596,
+  "stamp": 286344592,
+  "bss": 848,
+  "name": "splash"
+ },
+ {
+  "index": 59,
+  "tag": "spry",
+  "obj": "spray.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286347584,
+  "bss": 1712,
+  "name": "spray"
+ },
+ {
+  "index": 60,
+  "tag": "tdta",
+  "obj": "tdata.o",
+  "hdr": 128,
+  "entry": 0,
+  "stamp": 286368176,
+  "bss": 48,
+  "name": "tdata"
+ },
+ {
+  "index": 61,
+  "tag": "tedt",
+  "obj": "ted.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286443200,
+  "bss": 272,
+  "name": "ted"
+ },
+ {
+  "index": 62,
+  "tag": "tk01",
+  "obj": "track1.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286354512,
+  "bss": 48,
+  "name": "track1"
+ },
+ {
+  "index": 63,
+  "tag": "tk02",
+  "obj": "track2.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286354032,
+  "bss": 48,
+  "name": "track2"
+ },
+ {
+  "index": 64,
+  "tag": "tk03",
+  "obj": "track3.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286359960,
+  "bss": 128,
+  "name": "track3"
+ },
+ {
+  "index": 65,
+  "tag": "tk04",
+  "obj": "track4.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286388176,
+  "bss": 176,
+  "name": "track4"
+ },
+ {
+  "index": 66,
+  "tag": "tk05",
+  "obj": "track5.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286372488,
+  "bss": 112,
+  "name": "track5"
+ },
+ {
+  "index": 67,
+  "tag": "tk06",
+  "obj": "track6.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286358944,
+  "bss": 48,
+  "name": "track6"
+ },
+ {
+  "index": 68,
+  "tag": "tk07",
+  "obj": "track7.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286338384,
+  "bss": 16,
+  "name": "track7"
+ },
+ {
+  "index": 69,
+  "tag": "trig",
+  "obj": "triganim.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286356008,
+  "bss": 32,
+  "name": "triganim"
+ },
+ {
+  "index": 70,
+  "tag": "txtv",
+  "obj": "txtview.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286346936,
+  "bss": 64,
+  "name": "txtview"
+ },
+ {
+  "index": 71,
+  "tag": "ufov",
+  "obj": "ufo.o",
+  "hdr": 16,
+  "entry": 16,
+  "stamp": 286343368,
+  "bss": 32,
+  "name": "ufo"
+ },
+ {
+  "index": 72,
+  "tag": "ufom",
+  "obj": "ufogame.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286342368,
+  "bss": 32,
+  "name": "ufogame"
+ },
+ {
+  "index": 73,
+  "tag": "volt",
+  "obj": "voltest.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341640,
+  "bss": 16,
+  "name": "voltest"
+ },
+ {
+  "index": 74,
+  "tag": "wpon",
+  "obj": "weapon.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339464,
+  "bss": 32,
+  "name": "weapon"
+ },
+ {
+  "index": 75,
+  "tag": "AMGR",
+  "obj": "uvaudiomgr_rom.o",
+  "hdr": 80,
+  "entry": 12,
+  "stamp": 286369328,
+  "bss": 17264,
+  "name": "uvaudiomgr_rom"
+ },
+ {
+  "index": 76,
+  "tag": "BILL",
+  "obj": "uvbill_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286358272,
+  "bss": 48,
+  "name": "uvbill_rom"
+ },
+ {
+  "index": 77,
+  "tag": "UVBT",
+  "obj": "uvblit_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341104,
+  "bss": 0,
+  "name": "uvblit_rom"
+ },
+ {
+  "index": 78,
+  "tag": "CBCK",
+  "obj": "uvcback_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286339408,
+  "bss": 0,
+  "name": "uvcback_rom"
+ },
+ {
+  "index": 79,
+  "tag": "MIDI",
+  "obj": "uvcmidi_rom.o",
+  "hdr": 160,
+  "entry": 0,
+  "stamp": 286366424,
+  "bss": 464,
+  "name": "uvcmidi_rom"
+ },
+ {
+  "index": 80,
+  "tag": "CHAN",
+  "obj": "uvchannel_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286357480,
+  "bss": 48,
+  "name": "uvchannel_rom"
+ },
+ {
+  "index": 81,
+  "tag": "COLR",
+  "obj": "uvcolor_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286382536,
+  "bss": 64,
+  "name": "uvcolor_rom"
+ },
+ {
+  "index": 82,
+  "tag": "CONT",
+  "obj": "uvcont_rom.o",
+  "hdr": 112,
+  "entry": 0,
+  "stamp": 286367200,
+  "bss": 640,
+  "name": "uvcont_rom"
+ },
+ {
+  "index": 83,
+  "tag": "UVCT",
+  "obj": "uvcontourld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286346424,
+  "bss": 16,
+  "name": "uvcontourld_rom"
+ },
+ {
+  "index": 84,
+  "tag": "DGEO",
+  "obj": "uvdgeom_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286347816,
+  "bss": 64,
+  "name": "uvdgeom_rom"
+ },
+ {
+  "index": 85,
+  "tag": "UDBG",
+  "obj": "uvdbg_rom.o",
+  "hdr": 48,
+  "entry": 792,
+  "stamp": 286380400,
+  "bss": 144,
+  "name": "uvdbg_rom"
+ },
+ {
+  "index": 86,
+  "tag": "DOBJ",
+  "obj": "uvdobj_rom.o",
+  "hdr": 112,
+  "entry": 0,
+  "stamp": 286379216,
+  "bss": 144,
+  "name": "uvdobj_rom"
+ },
+ {
+  "index": 87,
+  "tag": "UVDS",
+  "obj": "uvdsetld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339104,
+  "bss": 0,
+  "name": "uvdsetld_rom"
+ },
+ {
+  "index": 88,
+  "tag": "udyn",
+  "obj": "uvdyn_rom.o",
+  "hdr": 384,
+  "entry": 0,
+  "stamp": 286505360,
+  "bss": 512,
+  "name": "uvdyn_rom"
+ },
+ {
+  "index": 89,
+  "tag": "AEAR",
+  "obj": "uvear_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286345440,
+  "bss": 48,
+  "name": "uvear_rom"
+ },
+ {
+  "index": 90,
+  "tag": "EMIT",
+  "obj": "uvemitter_rom.o",
+  "hdr": 160,
+  "entry": 0,
+  "stamp": 286382504,
+  "bss": 1520,
+  "name": "uvemitter_rom"
+ },
+ {
+  "index": 91,
+  "tag": "UENV",
+  "obj": "uvenv_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286362808,
+  "bss": 48,
+  "name": "uvenv_rom"
+ },
+ {
+  "index": 92,
+  "tag": "UVEN",
+  "obj": "uvenvld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339720,
+  "bss": 0,
+  "name": "uvenvld_rom"
+ },
+ {
+  "index": 93,
+  "tag": "FMTX",
+  "obj": "uvfmtx_rom.o",
+  "hdr": 208,
+  "entry": 0,
+  "stamp": 286371568,
+  "bss": 224,
+  "name": "uvfmtx_rom"
+ },
+ {
+  "index": 94,
+  "tag": "FVEC",
+  "obj": "uvfvec_rom.o",
+  "hdr": 144,
+  "entry": 0,
+  "stamp": 286350064,
+  "bss": 16,
+  "name": "uvfvec_rom"
+ },
+ {
+  "index": 95,
+  "tag": "FONT",
+  "obj": "uvfont_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286347704,
+  "bss": 7024,
+  "name": "uvfont_rom"
+ },
+ {
+  "index": 96,
+  "tag": "UVFT",
+  "obj": "uvfontld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339704,
+  "bss": 0,
+  "name": "uvfontld_rom"
+ },
+ {
+  "index": 97,
+  "tag": "FXFX",
+  "obj": "uvfx_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286350904,
+  "bss": 1536,
+  "name": "uvfx_rom"
+ },
+ {
+  "index": 98,
+  "tag": "GEOM",
+  "obj": "uvgeom_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286347080,
+  "bss": 32,
+  "name": "uvgeom_rom"
+ },
+ {
+  "index": 99,
+  "tag": "GMGR",
+  "obj": "uvgfxmgr_rom.o",
+  "hdr": 160,
+  "entry": 0,
+  "stamp": 286380064,
+  "bss": 880,
+  "name": "uvgfxmgr_rom"
+ },
+ {
+  "index": 100,
+  "tag": "STAT",
+  "obj": "uvgfxstate_rom.o",
+  "hdr": 128,
+  "entry": 0,
+  "stamp": 286371296,
+  "bss": 272,
+  "name": "uvgfxstate_rom"
+ },
+ {
+  "index": 101,
+  "tag": "grph",
+  "obj": "uvgrph_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286339408,
+  "bss": 0,
+  "name": "uvgrph_rom"
+ },
+ {
+  "index": 102,
+  "tag": "ugui",
+  "obj": "uvgui_rom.o",
+  "hdr": 336,
+  "entry": 0,
+  "stamp": 286406032,
+  "bss": 38768,
+  "name": "uvgui_rom"
+ },
+ {
+  "index": 103,
+  "tag": "IMTX",
+  "obj": "uvimtx_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286345232,
+  "bss": 48,
+  "name": "uvimtx_rom"
+ },
+ {
+  "index": 104,
+  "tag": "ISCT",
+  "obj": "uvintersect_rom.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286354104,
+  "bss": 16,
+  "name": "uvintersect_rom"
+ },
+ {
+  "index": 105,
+  "tag": "isct",
+  "obj": "uvisect_rom.o",
+  "hdr": 256,
+  "entry": 0,
+  "stamp": 286413552,
+  "bss": 2640,
+  "name": "uvisect_rom"
+ },
+ {
+  "index": 106,
+  "tag": "JANM",
+  "obj": "uvjanim_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286347464,
+  "bss": 32,
+  "name": "uvjanim_rom"
+ },
+ {
+  "index": 107,
+  "tag": "UVAN",
+  "obj": "uvjanimld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286341304,
+  "bss": 0,
+  "name": "uvjanimld_rom"
+ },
+ {
+  "index": 108,
+  "tag": "ULED",
+  "obj": "uvled_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286353264,
+  "bss": 32,
+  "name": "uvled_rom"
+ },
+ {
+  "index": 109,
+  "tag": "LGHT",
+  "obj": "uvlight_rom.o",
+  "hdr": 64,
+  "entry": 0,
+  "stamp": 286360504,
+  "bss": 192,
+  "name": "uvlight_rom"
+ },
+ {
+  "index": 110,
+  "tag": "MATH",
+  "obj": "uvmath_rom.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286346792,
+  "bss": 0,
+  "name": "uvmath_rom"
+ },
+ {
+  "index": 111,
+  "tag": "MODL",
+  "obj": "uvmodel_rom.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286366984,
+  "bss": 64,
+  "name": "uvmodel_rom"
+ },
+ {
+  "index": 112,
+  "tag": "UVMD",
+  "obj": "uvmodelld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286347200,
+  "bss": 16,
+  "name": "uvmodelld_rom"
+ },
+ {
+  "index": 113,
+  "tag": "UPFX",
+  "obj": "uvpfx_rom.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286379584,
+  "bss": 3136,
+  "name": "uvpfx_rom"
+ },
+ {
+  "index": 114,
+  "tag": "UVPX",
+  "obj": "uvpfxld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286348824,
+  "bss": 1056,
+  "name": "uvpfxld_rom"
+ },
+ {
+  "index": 115,
+  "tag": "QUAT",
+  "obj": "uvquat_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286343152,
+  "bss": 80,
+  "name": "uvquat_rom"
+ },
+ {
+  "index": 116,
+  "tag": "QERY",
+  "obj": "uvquery_rom.o",
+  "hdr": 80,
+  "entry": 0,
+  "stamp": 286346712,
+  "bss": 64,
+  "name": "uvquery_rom"
+ },
+ {
+  "index": 117,
+  "tag": "SORT",
+  "obj": "uvsort_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286347040,
+  "bss": 32,
+  "name": "uvsort_rom"
+ },
+ {
+  "index": 118,
+  "tag": "SPRT",
+  "obj": "uvsprt_rom.o",
+  "hdr": 48,
+  "entry": 664,
+  "stamp": 286360256,
+  "bss": 32,
+  "name": "uvsprt_rom"
+ },
+ {
+  "index": 119,
+  "tag": "STRG",
+  "obj": "uvstring_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286342336,
+  "bss": 0,
+  "name": "uvstring_rom"
+ },
+ {
+  "index": 120,
+  "tag": "TANM",
+  "obj": "uvtexanim_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286343464,
+  "bss": 32,
+  "name": "uvtexanim_rom"
+ },
+ {
+  "index": 121,
+  "tag": "TSEQ",
+  "obj": "uvtseq_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286347624,
+  "bss": 32,
+  "name": "uvtseq_rom"
+ },
+ {
+  "index": 122,
+  "tag": "UVTS",
+  "obj": "uvtseqld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286340136,
+  "bss": 16,
+  "name": "uvtseqld_rom"
+ },
+ {
+  "index": 123,
+  "tag": "TERR",
+  "obj": "uvterra_rom.o",
+  "hdr": 192,
+  "entry": 0,
+  "stamp": 286459072,
+  "bss": 1744,
+  "name": "uvterra_rom"
+ },
+ {
+  "index": 124,
+  "tag": "UVTR",
+  "obj": "uvterrald_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286344832,
+  "bss": 16,
+  "name": "uvterrald_rom"
+ },
+ {
+  "index": 125,
+  "tag": "TEXT",
+  "obj": "uvtexture_rom.o",
+  "hdr": 48,
+  "entry": 0,
+  "stamp": 286348504,
+  "bss": 48,
+  "name": "uvtexture_rom"
+ },
+ {
+  "index": 126,
+  "tag": "UVTP",
+  "obj": "uvtexturexref_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286338800,
+  "bss": 0,
+  "name": "uvtexturexref_rom"
+ },
+ {
+  "index": 127,
+  "tag": "UVTX",
+  "obj": "uvtextureld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286347344,
+  "bss": 32,
+  "name": "uvtextureld_rom"
+ },
+ {
+  "index": 128,
+  "tag": "UVTT",
+  "obj": "uvtrackld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286338464,
+  "bss": 0,
+  "name": "uvtrackld_rom"
+ },
+ {
+  "index": 129,
+  "tag": "UVRW",
+  "obj": "uvufileld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286339240,
+  "bss": 16,
+  "name": "uvufileld_rom"
+ },
+ {
+  "index": 130,
+  "tag": "VATR",
+  "obj": "uvvattr_rom.o",
+  "hdr": 32,
+  "entry": 0,
+  "stamp": 286344608,
+  "bss": 16,
+  "name": "uvvattr_rom"
+ },
+ {
+  "index": 131,
+  "tag": "UVVL",
+  "obj": "uvvolumeld_rom.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286338560,
+  "bss": 0,
+  "name": "uvvolumeld_rom"
+ },
+ {
+  "index": 132,
+  "tag": "vict",
+  "obj": "victory.o",
+  "hdr": 16,
+  "entry": 0,
+  "stamp": 286354824,
+  "bss": 80,
+  "name": "victory"
+ }
+]

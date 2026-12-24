@@ -1,0 +1,344 @@
+name: Beetle Adventure Racing (US)
+sha1: e5ab4d226c08d22f68a2edcc48870203e67454b8
+options:
+  basename: beetle
+  target_path: beetle.z64
+  elf_path: build/beetle.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+
+  # splat covers ROM 0x0-0x237D0 only (header, IPL3, boot segment). The file table, the 133
+  # relocatable code modules and the asset region are assembled by tools/mkrom.py.
+  ld_script_path: beetle.ld
+  ld_dependencies: True
+
+  find_file_boundaries: True
+  header_encoding: ASCII
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  mips_abi_float_regs: o32
+
+  asm_path: asm/boot
+  data_path: data
+  nonmatchings_path: nonmatchings
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+
+  undefined_funcs_auto_path: undefined_funcs_auto.txt
+  undefined_syms_auto_path: undefined_syms_auto.txt
+
+  asm_nonmatching_label_macro: ""
+  asm_end_label: ""
+  asm_data_macro: glabel
+  asm_data_end_label: ""
+
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  libultra_symbols: True
+  hardware_regs: True
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: ipl3
+    type: bin
+    start: 0x40
+
+  # Boot segment, loaded by IPL3 to 0x80000400.
+  # .text 0x80000400-0x8001F630 (MIPS code to 0x80019CE0, then RSP microcode text),
+  # .data 0x8001F630-0x80022BD0, .bss 0x80022BD0-0x80033770 (cleared by the entry stub).
+  # IDO 5.3 -O2 -g0 -mips2 (game kernel); libultra 2.0I with ultralib's per-directory flags,
+  # a set of io/ objects at a 2.0J-era revision (see the Makefile's UL_REV_J).
+  # Sections are laid out .text, .data, .rodata, .bss, each in object order, every input section
+  # 16-aligned: libultra's .data runs 0x8001F830-0x80020F90, its .rodata 0x80021070-0x800218B0,
+  # its .bss 0x8002FC40-0x80033770. Data-only objects (io/vitbl, three vimodes, debug/kdebugserver)
+  # have no text subsegment.
+  - name: boot
+    type: code
+    start: 0x1000
+    vram: 0x80000400
+    bss_size: 0x10BA0
+    subsegments:
+      - [0x1000, hasm, entry]
+      # Paradigm game kernel, one subsegment per translation unit (src/kernel), then two
+      # empty-function objects and the hand-written decompressor
+      - [0x1050, c, kernel/app]
+      - [0x17E0, c, kernel/timer]
+      - [0x1D60, c, kernel/clocks]
+      - [0x1F60, c, kernel/filetable]
+      - [0x2FE0, c, kernel/filesystem]
+      - [0x32B0, c, kernel/media]
+      - [0x3630, c, kernel/memory]
+      - [0x3F10, c, kernel/module]
+      - [0x46F0, c, kernel/param]
+      - [0x4780, c, kernel/sched]
+      - [0x5740, c, kernel/system]
+      - [0x6170, c, kernel/stub1]
+      - [0x6180, c, kernel/stub2]
+      - [0x6190, hasm, kernel/decompress]
+      # libultra, one subsegment per object, named by its ultralib source path: c = compiled
+      # from src/libultra, hasm = the library's hand-written assembly
+      - [0x6230, hasm, libultra/os/setintmask]
+      - [0x62D0, hasm, libultra/os/getcount]
+      - [0x62E0, c, libultra/io/piread]
+      - [0x6320, c, libultra/libc/ll]
+      - [0x65E0, hasm, libultra/os/writebackdcache]
+      - [0x6660, hasm, libultra/os/invaldcache]
+      - [0x6710, hasm, libultra/os/invalicache]
+      - [0x6790, c, libultra/os/createmesgqueue]
+      - [0x67C0, hasm, libultra/os/parameters]
+      - [0x6820, c, libultra/os/recvmesg]
+      - [0x6960, c, libultra/os/sendmesg]
+      - [0x6AB0, c, libultra/io/viswapbuf]
+      - [0x6B00, hasm, libultra/os/writebackdcacheall]
+      - [0x6B30, c, libultra/io/sptask]
+      - [0x6E20, c, libultra/io/vigetcurrframebuf]
+      - [0x6E60, c, libultra/io/vigetnextframebuf]
+      - [0x6EA0, c, libultra/io/vimgr]  # 2.0J
+      - [0x71B0, c, libultra/io/visetmode]
+      - [0x7220, c, libultra/io/viblack]
+      - [0x7290, c, libultra/io/visetspecial]
+      - [0x7450, c, libultra/os/seteventmesg]
+      - [0x74C0, c, libultra/io/visetevent]
+      - [0x7530, c, libultra/os/createthread]
+      - [0x7680, c, libultra/os/startthread]
+      - [0x77D0, c, libultra/io/sptaskyield]
+      - [0x77F0, c, libultra/io/sptaskyielded]
+      - [0x7870, c, libultra/os/initialize]
+      - [0x7B00, c, libultra/io/aisetfreq]
+      - [0x7C60, c, libultra/io/pirawread]
+      - [0x7CC0, c, libultra/os/getcurrfaultthread]
+      - [0x7CD0, c, libultra/os/stopthread]
+      - [0x7D90, c, libultra/io/pimgr]  # retail revision, 2.0J rules
+      - [0x7F80, c, libultra/os/setthreadpri]
+      - [0x8060, c, libultra/io/pidma]
+      - [0x8170, c, libultra/os/settimer]
+      - [0x8250, c, libultra/io/controller]
+      - [0x8590, c, libultra/io/piacs]
+      - [0x8650, c, libultra/os/thread]
+      - [0x8690, hasm, libultra/os/interrupt]
+      - [0x86D0, hasm, libultra/os/exceptasm]
+      - [0x8FE0, c, libultra/io/vi]
+      - [0x9120, hasm, libultra/libc/bcopy]
+      - [0x9430, c, libultra/os/virtualtophysical]
+      - [0x94B0, c, libultra/io/spsetstat]
+      - [0x94C0, c, libultra/io/spsetpc]
+      - [0x9500, c, libultra/io/sprawdma]
+      - [0x9590, c, libultra/io/sp]
+      - [0x95C0, c, libultra/os/timerintr]
+      - [0x99C0, c, libultra/os/getthreadpri]
+      - [0x99E0, c, libultra/io/vigetcurrcontext]
+      - [0x99F0, c, libultra/io/viswapcontext]  # 2.0J
+      - [0x9CF0, c, libultra/io/spgetstat]
+      - [0x9D00, hasm, libultra/os/setsr]
+      - [0x9D10, hasm, libultra/os/getsr]
+      - [0x9D20, hasm, libultra/os/setfpccsr]
+      - [0x9D30, c, libultra/io/sirawread]
+      - [0x9D80, c, libultra/io/sirawwrite]
+      - [0x9DD0, hasm, libultra/os/maptlbrdb]
+      - [0x9E30, hasm, libultra/libc/bzero]
+      - [0x9ED0, c, libultra/io/pirawdma]
+      - [0x9FB0, c, libultra/io/epirawdma]
+      - [0xA1E0, c, libultra/io/devmgr]
+      - [0xA670, c, libultra/os/jammesg]
+      - [0xA7C0, c, libultra/io/pigetcmdq]
+      - [0xA7F0, c, libultra/os/gettime]
+      - [0xA880, c, libultra/io/sirawdma]  # 2.0J
+      - [0xA930, c, libultra/io/siacs]
+      - [0xA9F0, c, libultra/io/leointerrupt]  # retail revision, 2.0J rules
+      - [0xB0E0, c, libultra/os/destroythread]
+      - [0xB1F0, hasm, libultra/os/probetlb]
+      - [0xB2B0, hasm, libultra/os/setcompare]
+      - [0xB2C0, c, libultra/io/si]
+      - [0xB2F0, c, libultra/os/resetglobalintmask]
+      - [0xB350, c, libultra/io/epirawwrite]
+      - [0xB4E0, c, libultra/io/epirawread]
+      - [0xB680, c, libultra/os/setglobalintmask]
+      - [0xB6D0, c, libultra/os/yieldthread]
+      - [0xB720, c, libultra/io/leodiskinit]  # retail revision, 2.0J rules
+      - [0xB7C0, c, libultra/audio/synthesizer]
+      - [0xBEA0, c, libultra/audio/bnkf]
+      - [0xC0F0, c, libultra/audio/cspdelete]
+      - [0xC120, c, libultra/audio/cspgetfxmix]
+      - [0xC140, c, libultra/audio/cspgetpan]
+      - [0xC160, c, libultra/audio/cspgetpriority]
+      - [0xC180, c, libultra/audio/cspgetprogram]
+      - [0xC210, c, libultra/audio/cspgetchlvol]
+      - [0xC230, c, libultra/audio/cspgetstate]
+      - [0xC240, c, libultra/audio/cspgettempo]
+      - [0xC280, c, libultra/audio/csplayer]
+      - [0xD4B0, c, libultra/audio/cspplay]
+      - [0xD4E0, c, libultra/audio/cspsendmidi]
+      - [0xD540, c, libultra/audio/cspsetbank]
+      - [0xD580, c, libultra/audio/cspsetfxmix]
+      - [0xD5E0, c, libultra/audio/cspsetpan]
+      - [0xD640, c, libultra/audio/cspsetpriority]
+      - [0xD690, c, libultra/audio/cspsetprogram]
+      - [0xD6F0, c, libultra/audio/cspsetchlvol]
+      - [0xD750, c, libultra/audio/cspsetseq]
+      - [0xD790, c, libultra/audio/cspsettempo]
+      - [0xD800, c, libultra/audio/cspsetvol]
+      - [0xD840, c, libultra/audio/cspstop]
+      - [0xD870, c, libultra/audio/cseq]
+      - [0xE330, c, libultra/audio/sl]
+      - [0xE3F0, c, libultra/audio/heapcheck]
+      - [0xE400, c, libultra/audio/heapalloc]
+      - [0xE460, c, libultra/audio/heapinit]
+      - [0xE4A0, c, libultra/audio/sndpallocate]
+      - [0xE540, c, libultra/audio/sndpdeallocate]
+      - [0xE590, c, libultra/audio/sndpdelete]
+      - [0xE5C0, c, libultra/audio/sndpgetstate]
+      - [0xE5E0, c, libultra/audio/sndplayer]
+      - [0xECF0, c, libultra/audio/sndpplay]
+      - [0xED60, c, libultra/audio/sndpplayat]
+      - [0xEDB0, c, libultra/audio/sndpsetfxmix]
+      - [0xEE10, c, libultra/audio/sndpsetpan]
+      - [0xEE70, c, libultra/audio/sndpsetpitch]
+      - [0xEED0, c, libultra/audio/sndpsetsound]
+      - [0xEEF0, c, libultra/audio/sndpsetvol]
+      - [0xEF50, c, libultra/audio/sndpstop]
+      - [0xEFA0, c, libultra/audio/syngetfxref]
+      - [0xF020, c, libultra/audio/synsetfxparam]
+      - [0xF060, c, libultra/io/aigetlen]
+      - [0xF070, c, libultra/io/aisetnextbuf]
+      - [0xF120, c, libultra/io/contquery]
+      - [0xF1D0, c, libultra/io/contreaddata]  # 2.0J
+      - [0xF3B0, c, libultra/io/contsetch]
+      - [0xF420, c, libultra/io/motor]  # 2.0J
+      - [0xF7F0, c, libultra/io/pfsallocatefile]  # 2.0J
+      - [0xFC70, c, libultra/io/pfsdeletefile]  # 2.0J
+      - [0xFEE0, c, libultra/io/pfsfilestate]  # retail revision, 2.0J rules
+      - [0x100C0, c, libultra/io/pfssearchfile]  # retail revision, 2.0J rules
+      - [0x10270, c, libultra/io/pfsfreeblocks]  # 2.0J
+      - [0x10410, c, libultra/io/pfsinitpak]  # retail revision, 2.0J rules
+      - [0x10600, c, libultra/io/pfsnumfiles]  # retail revision, 2.0J rules
+      - [0x10720, c, libultra/io/pfsreadwritefile]  # retail revision, 2.0J rules
+      - [0x10B70, c, libultra/io/pfsrepairid]  # 2.0J
+      - [0x10BD0, c, libultra/libc/sprintf]
+      - [0x10C50, hasm, libultra/gu/sqrtf]
+      - [0x10C60, c, libultra/audio/drvrnew]
+      - [0x11400, c, libultra/audio/synallocfx]
+      - [0x114A0, c, libultra/audio/mainbus]
+      - [0x115F0, c, libultra/audio/load]
+      - [0x12140, c, libultra/audio/resample]
+      - [0x12440, c, libultra/audio/env]
+      - [0x130A0, c, libultra/audio/auxbus]
+      - [0x131B0, c, libultra/audio/save]
+      - [0x13270, c, libultra/audio/synremoveplayer]
+      - [0x13310, c, libultra/audio/seqplayer]
+      - [0x14C50, c, libultra/audio/event]
+      - [0x14F90, c, libultra/audio/synaddplayer]
+      - [0x14FE0, c, libultra/audio/synstopvoice]
+      - [0x15060, c, libultra/audio/synfreevoice]
+      - [0x15110, c, libultra/audio/synsetvol]
+      - [0x151B0, c, libultra/audio/synsetpitch]
+      - [0x15240, c, libultra/audio/synallocvoice]
+      - [0x15470, c, libultra/audio/cents2ratio]
+      - [0x154C0, c, libultra/audio/synstartvoiceparam]
+      - [0x155B0, c, libultra/audio/synsetpan]
+      - [0x15640, c, libultra/audio/synsetfxmix]
+      - [0x156E0, c, libultra/audio/syndelete]
+      - [0x156F0, c, libultra/audio/synstartvoice]
+      - [0x15780, c, libultra/io/ai]
+      - [0x157B0, c, libultra/io/crc]  # 2.0J
+      - [0x15920, c, libultra/io/pfsselectbank]  # 2.0J
+      - [0x159A0, c, libultra/io/contramread]  # retail revision, 2.0J rules
+      - [0x15BA0, c, libultra/io/contpfs]  # retail revision, 2.0J rules
+      - [0x16720, c, libultra/io/contramwrite]  # retail revision, 2.0J rules
+      - [0x16940, c, libultra/io/pfsgetstatus]  # retail revision, 2.0J rules
+      - [0x16B70, c, libultra/io/pfschecker]  # retail revision, 2.0J rules
+      - [0x17510, c, libultra/libc/xprintf]
+      - [0x181D0, c, libultra/libc/string]
+      - [0x18270, c, libultra/audio/filter]
+      - [0x18290, c, libultra/audio/reverb]
+      - [0x18EE0, c, libultra/audio/copy]
+      - [0x18F60, c, libultra/audio/seq]
+      - [0x19580, c, libultra/audio/synsetpriority]
+      - [0x19590, c, libultra/io/pfsisplug]
+      - [0x198D0, hasm, libultra/libc/bcmp]
+      - [0x199F0, c, libultra/libc/xlitob]
+      - [0x19C90, c, libultra/libc/xldtob]
+      - [0x1A750, c, libultra/libc/ldiv]
+      - [0x1A8E0, textbin, rspucode]
+      - { start: 0x20230, type: .data, name: kernel/app }
+      - { start: 0x20370, type: .data, name: kernel/timer }
+      - { start: 0x20390, type: .data, name: kernel/filetable }
+      - { start: 0x203A0, type: .data, name: kernel/memory }
+      - { start: 0x203C0, type: .data, name: kernel/sched }
+      - { start: 0x203D0, type: .data, name: kernel/system }
+      - { start: 0x20430, type: .data, name: libultra/io/vimgr }
+      - { start: 0x20450, type: .data, name: libultra/io/vitbl }
+      - { start: 0x215D0, type: .data, name: libultra/os/initialize }
+      - { start: 0x215F0, type: .data, name: libultra/io/pimgr }
+      - { start: 0x21620, type: .data, name: libultra/io/controller }
+      - { start: 0x21630, type: .data, name: libultra/io/piacs }
+      - { start: 0x21640, type: .data, name: libultra/os/thread }
+      - [0x21660, data, libultra/os/exceptasm]
+      - { start: 0x21680, type: .data, name: libultra/io/vi }
+      - { start: 0x216F0, type: .data, name: libultra/os/timerintr }
+      - { start: 0x21700, type: .data, name: libultra/io/siacs }
+      - { start: 0x21710, type: .data, name: libultra/vimodes/vimodepallan1 }
+      - { start: 0x21760, type: .data, name: libultra/vimodes/vimodempallan1 }
+      - { start: 0x217B0, type: .data, name: libultra/vimodes/vimodentsclan1 }
+      - { start: 0x21800, type: .data, name: libultra/audio/sl }
+      - { start: 0x21810, type: .data, name: libultra/io/aisetnextbuf }
+      - { start: 0x21820, type: .data, name: libultra/audio/drvrnew }
+      - { start: 0x219B0, type: .data, name: libultra/audio/env }
+      - { start: 0x21AF0, type: .data, name: libultra/io/contramread }
+      - { start: 0x21B00, type: .data, name: libultra/io/contpfs }
+      - { start: 0x21B10, type: .data, name: libultra/libc/xprintf }
+      - { start: 0x21B60, type: .data, name: libultra/libc/xlitob }
+      - { start: 0x21B90, type: .rodata, name: kernel/app }
+      - { start: 0x21C10, type: .rodata, name: kernel/timer }
+      - { start: 0x21C30, type: .rodata, name: kernel/clocks }
+      - { start: 0x21C40, type: .rodata, name: kernel/memory }
+      - { start: 0x21C50, type: .rodata, name: kernel/module }
+      - [0x21C70, rodata, libultra/os/setintmask]
+      - [0x21CF0, rodata, libultra/os/exceptasm]
+      - { start: 0x21D40, type: .rodata, name: libultra/io/devmgr }
+      - { start: 0x21D60, type: .rodata, name: libultra/audio/synthesizer }
+      - { start: 0x21D70, type: .rodata, name: libultra/audio/csplayer }
+      - { start: 0x21FB0, type: .rodata, name: libultra/audio/cseq }
+      - { start: 0x21FC0, type: .rodata, name: libultra/audio/sndplayer }
+      - { start: 0x22000, type: .rodata, name: libultra/audio/drvrnew }
+      - { start: 0x22020, type: .rodata, name: libultra/audio/resample }
+      - { start: 0x22060, type: .rodata, name: libultra/audio/env }
+      - { start: 0x220C0, type: .rodata, name: libultra/audio/seqplayer }
+      - { start: 0x22300, type: .rodata, name: libultra/audio/cents2ratio }
+      - { start: 0x22310, type: .rodata, name: libultra/libc/xprintf }
+      - { start: 0x22410, type: .rodata, name: libultra/audio/reverb }
+      - { start: 0x22440, type: .rodata, name: libultra/audio/seq }
+      - { start: 0x22450, type: .rodata, name: libultra/libc/xldtob }
+      - [0x224B0, rodata]
+      - { start: 0x237D0, type: .bss, vram: 0x80022BD0, name: kernel/app }
+      - { type: .bss, vram: 0x8002D1B0, name: kernel/timer }
+      - { type: .bss, vram: 0x8002D940, name: kernel/clocks }
+      - { type: .bss, vram: 0x8002D9A0, name: kernel/filetable }
+      - { type: .bss, vram: 0x8002D9C0, name: kernel/filesystem }
+      - { type: .bss, vram: 0x8002DA60, name: kernel/memory }
+      - { type: .bss, vram: 0x8002DA70, name: kernel/module }
+      - { type: .bss, vram: 0x8002DA80, name: kernel/param }
+      - { type: .bss, vram: 0x8002DAE0, name: kernel/sched }
+      - { type: .bss, vram: 0x8002F500, name: kernel/system }
+      - { type: .bss, vram: 0x8002FC40, name: libultra/io/sptask }
+      - { type: .bss, vram: 0x8002FC80, name: libultra/io/vimgr }
+      - { type: .bss, vram: 0x80030EA0, name: libultra/os/seteventmesg }
+      - { type: .bss, vram: 0x80030F20, name: libultra/os/initialize }
+      - { type: .bss, vram: 0x80030F30, name: libultra/io/pimgr }
+      - { type: .bss, vram: 0x800321F0, name: libultra/io/controller }
+      - { type: .bss, vram: 0x80032280, name: libultra/io/piacs }
+      - { type: .bss, vram: 0x800322A0, name: libultra/os/timerintr }
+      - { type: .bss, vram: 0x800322E0, name: libultra/io/siacs }
+      - { type: .bss, vram: 0x80032300, name: libultra/debug/kdebugserver }
+      - { type: .bss, vram: 0x800324B0, name: libultra/io/leointerrupt }
+      - { type: .bss, vram: 0x800334B0, name: libultra/io/leodiskinit }
+      - { type: .bss, vram: 0x80033530, name: libultra/io/motor }
+      - { type: .bss, vram: 0x80033630, name: libultra/io/contpfs }
+      - { type: .bss, vram: 0x80033730, name: libultra/io/pfsisplug }
+
+  - [0x237D0]

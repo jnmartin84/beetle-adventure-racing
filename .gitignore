@@ -1,0 +1,12 @@
+# ROM and anything derived from it
+*.z64
+*.n64
+*.v64
+/build
+assets/
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+tools/ido5.3/
+beetle.d
